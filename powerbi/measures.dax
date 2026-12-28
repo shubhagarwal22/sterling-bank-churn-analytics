@@ -1,0 +1,35 @@
+// Sterling Trust Bank — Customer Churn & Retention DAX Measures
+// Place all measures inside a dedicated `_Measures` table in Power BI Desktop
+
+Total Customers =
+COUNTROWS(Bank_Churn)
+
+Total Exited Customers =
+CALCULATE(COUNTROWS(Bank_Churn), ExitCustomer[ExitCategory] = "Exit")
+
+Total Retained Customers =
+CALCULATE(COUNTROWS(Bank_Churn), ExitCustomer[ExitCategory] = "Retain")
+
+Churn Rate (%) =
+DIVIDE([Total Exited Customers], [Total Customers], 0)
+
+Retention Rate (%) =
+DIVIDE([Total Retained Customers], [Total Customers], 0)
+
+Avg Tenure (Exited) =
+CALCULATE(AVERAGE(Bank_Churn[Tenure]), ExitCustomer[ExitCategory] = "Exit")
+
+Avg Tenure (Retained) =
+CALCULATE(AVERAGE(Bank_Churn[Tenure]), ExitCustomer[ExitCategory] = "Retain")
+
+Total Deposits (Balance) =
+SUM(Bank_Churn[Balance])
+
+Deposits Lost to Churn =
+CALCULATE(SUM(Bank_Churn[Balance]), ExitCustomer[ExitCategory] = "Exit")
+
+Active Members =
+CALCULATE(COUNTROWS(Bank_Churn), ActiveCustomer[ActiveCategory] = "Active Member")
+
+Inactive Members =
+CALCULATE(COUNTROWS(Bank_Churn), ActiveCustomer[ActiveCategory] = "Inactive Member")

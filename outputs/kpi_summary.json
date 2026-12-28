@@ -1,0 +1,22 @@
+{
+  "total_customers": 10000,
+  "exited_customers": 2037,
+  "retained_customers": 7963,
+  "churn_rate_pct": 20.37,
+  "retention_rate_pct": 79.63,
+  "avg_tenure_exited": 4.87,
+  "avg_tenure_retained": 4.86,
+  "total_deposits_m": 764.86,
+  "deposits_lost_m": 185.59,
+  "deposits_lost_share_pct": 24.26,
+  "avg_bal_exited": 91108.54,
+  "avg_bal_retained": 72745.3,
+  "germany_churn_pct": 32.44,
+  "germany_deposits_lost_m": 97.97,
+  "age_50_59_churn_pct": 56.04,
+  "prod_3_4_churn_pct": 85.89,
+  "prod_2_churn_pct": 7.58,
+  "inactive_churn_pct": 26.85,
+  "active_churn_pct": 14.27,
+  "encoding_artifact_surnames": 92
+}
